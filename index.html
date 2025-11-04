@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PT Pertamina (Persero)</title>
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body{
+      background: #f5f5dc;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    a{ text-decoration: none; color: inherit;}
+    /* === NAVBAR === */
+    header {
+      background: linear-gradient(90deg,  #1ca10a, #c0ee09);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-title img{
+      height: 40px;
+    }
+    .logo-title h1 {
+      font-size: 1.2rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    nav ul{
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li a{
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover{
+      color: yellow;
+    }
+
+    /* === HERO === */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("images/h-pertamina.jpeg") center/cover no-repeat;
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+    .hero h2 {
+      font-size: 2rem;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 10px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* === SECTION GLOBAL === */
+    section {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    } 
+    section h2{
+      text-align: center;
+      margin-bottom: 20px;
+      color: #e30613;
+    }
+
+    /* === ABOUT === */
+    .about {
+      text-align: center;
+    }
+    .about p{
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .about h2{
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #e30613;
+      margin-bottom: 10px;
+      position: relative;
+      display: inline-block;
+    }
+    .about h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #e30613, #ff6600);
+      margin: 8px auto 0;
+      border-radius: 3px;
+    }
+    .about p {
+      line-height: 1.8;
+      font-size: 1.05rem;
+      color: #444;
+      margin-top: 10px;
+    }
+
+    /* === LAYANAN / PRODUK === */
+    .produk {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+    #produk h2{
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #b22222;
+      position: relative;
+      display: block;
+    }
+    #produk h2::after {
+      content: "";
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: #b22222;
+      margin: 8px auto 0;
+      border-radius: 2px;
+    }
+    .produk-card {
+      flex: 0 0 250px;
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .produk-card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* === BERITA === */
+    #berita {
+      padding: 60px 20px;
+      background: #f5f5dc;
+    }
+    #berita h2 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #b22222;
+    }
+    #berita h2::after{
+      content: "";
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: #b22222;
+      margin: 8px auto 0;
+      border-radius: 2px;
+    }
+    .berita-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .berita-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .berita-card:hover {
+      transform: translateY(-5px);
+    }
+    .berita-card img{
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .berita-content {
+      padding: 15px;
+    }
+    .berita-content summary {
+      cursor: pointer;
+      list-style: none;
+    }
+    .berita-content h3{
+      font-size: 18px;
+      color: #b22222;
+      margin: 0;
+    }
+    .berita-content .tanggal {
+      font-size: 14px;
+      color: #777;
+      display: block;
+      margin-top: 5px;
+    }
+    .berita-content p {
+      margin-top: 10px;
+      line-height: 1.6;
+      color: #333;
+    }
+    
+    /* === KONTAK === */
+    .kontak form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 500px;
+      margin: auto;
+    }
+    .kontak input, .kontak textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .kontak button {
+      background: #e30613;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .kontak button:hover {
+      background: #b90510;
+    }
+    #kontak h2{
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #b22222;
+      position: relative;
+    }
+    #kontak h2::after{
+      content: "";
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: #b22222;
+      margin: 8px auto 0;
+      border-radius: 2px;
+    }
+    /* === FOOTER === */
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    /* === RESPONSIVE === */
+    @media (max-width: 768px){
+      header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+      }
+      nav ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      nav ul li a{
+        font-size: 14px;
+      }
+      .hero {
+        height: auto;
+        padding: 60px 20px;
+      }
+      .hero h2 {
+        font-size: 1.5rem;
+        padding: 15px;
+      }
+      .produk {
+        flex-direction: column;
+        align-items: center;
+      }
+      .produk-card {
+        width: 100%;
+        max-width: 350px;
+      }
+      .berita-container {
+        grid-template-columns: 1fr;
+      }
+      .berita-card img {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+   <header>
+    <div class="logo-title">
+      <img src="images/logoo.png" alt="Logo Pertamina">
+      <h1>PERTAMINA</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#produk">Produk</a></li>
+        <li><a href="#berita">Berita</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+   </header>
+   <!-- HERO SECTION -->
+    <div class="hero">
+      <h2>Menyediakan Energi untuk Negeri</h2>
+    </div>
+    <!-- ABOUT -->
+     <section id="about" class="about">
+      <h2>Tentang Kami</h2>
+      <p> <b>PT Pertamina (Persero)</b> adalah BUMN energi yang berperan strategis dalam menyediakan minyak, gas, pelumas, dan energi terbarukan bagi masyarakat Indonesia. Sebagai perusahaan yang bergerak dari hulu hingga hilir, Pertamina tidak hanya fokus pada ketersediaan energi nasional, tetapi juga pada pengembangan energi bersih melalui program green refinery, bioenergi, dan panas bumi. Dengan semangat keberlanjutan, Pertamina berkomitmen mendukung transisi energi menuju Net Zero Emission 2060 serta terus memberikan kontribusi nyata bagi pembangunan ekonomi, kemandirian energi, dan kesejahteraan masyarakat.</p>
+     </section>
+     <!-- PRODUK -->
+      <section id="produk">
+        <h2>Poduk dan Layanan</h2>
+      <div class="produk">
+        <div class="produk-card">
+          <h3>Bahan Bakar</h3>
+          <p>Pertalite, Pertamax, Solar, dan BBM lainnya untuk kebutuhan transportasi nasional.</p>
+        </div>
+        <div class="produk-card">
+          <h3>Pelumas</h3>
+          <p>Pelumas Fastron, Enduro, dan Meditran untuk otomotif maupun industri.</p>
+        </div>
+        <div class="produk-card">
+          <h3>Gas & LPG</h3>
+          <p>Distribusi LPG 3kg dan Bright Gas untuk rumah tangga dan industri.</p>
+        </div>
+        <div class="produk-card">
+          <h3>Energi Baru</h3>
+          <p>Inisiatif energi terbarukan, panas bumi, dan green refinery.</p>
+        </div>
+      </div>
+     </section>
+     <!-- BERITA -->
+      <section id="berita">
+        <h2>Berita Terbarukan</h2>
+        <div class="berita-container">
+
+          <div class="berita-card">
+            <img src="images/berita1.jpg" alt="Berita 1">
+            <div class="berita-content">
+              <details>
+                <summary>
+                  <h3>Susul Cilacap, Kilang Pertamina di Balongan dan Dumai Bakal Produksi Avtur Minyak Jelantah</h3>
+                  <span class="tanggal">21 September 2025</span>
+                </summary>
+                <p>
+                  Pertamina terus berkomitmen mendukung transisi energi nasional dengan memanfaatkan energi terbarukan. Setelah keberhasilan produksi avtur berbahan dasar minyak jelantah di Kilang Cilacap, kini giliran kilang di Balongan dan Dumai yang akan segera memulai produksi.
+                </p>
+                <p>
+                  Pertamina menargetkan produksi avtur hijau ini akan mampu memenuhisebagian kebutuhan penerbangan domstik sekaligus mengurangi ketergantungan pada bahan bakar fosil. Dengan langkah ini, Pertamina memperkuat posisinya sebagai pelopor energi bersih di Indonesia.
+                </p>
+              </details>
+            </div>
+          </div>
+
+          <div class="berita-card">
+            <img src="images/berita2.jpg" alt="Berita 2">
+            <div class="berita-content">
+              <details>
+                <summary>
+                  <h3>Distribusi LPG Aman dan Terjangkau untuk Masyarakat</h3>
+                  <span class="tanggal">18 September 2025</span>
+                </summary>
+                <p>
+                  Pasokan LPG 3 Kg dipastikan aman menjelang momen libur panjang. Pertamina meningkatkan stok di berbagai daerah serta menjamin distribusi tetap lancar.
+                </p>
+                <p>
+                  Langkah ini juga merupakan bagian dari komitmen perusahaan untuk memberikan layanan terbaik kepada masyarakat, terutama pada periode dengan tingkat konsumsi energi yang lebih tinggi. Pertamina juga terus berkoordinasi dengan pemerintah daerah agar penyaluran berjalan transparan dan tepat sasaran.
+                </p>
+                <p>
+                  Selain itu, Pertamina melakukan pemantauan harian terhadap jalur distribusi guna mencegah kelangkaan serta mengantisipasi lonjakan permintaan yang terjadi di sejumlah wilayah strategis.
+                </p>
+              </details>
+            </div>
+          </div>
+
+          <div class="berita-card">
+            <img src="images/berita3.jpg" alt="Berita 3">
+            <div class="berita-content">
+              <details>
+                <summary>
+                  <h3>Pengembangan Green Refinery Berjalan Sesuai Target</h3>
+                  <span class="tanggal">10 September 2025</span>
+                </summary>
+                <p>
+                  Proyek Green Refinery Pertamina terus berjalan sesuai jadwal yang telah ditetapkan. Program ini menjadi langkah nyata perusahaan dalam mendukung target net zero emission 2060.
+                </p>
+                <p>
+                  Green Refinery berfokus pada pemanfaatan bahan baku nabati dan limbah ramah lingkungan, seperti minyak jelantah, untuk diolah menjadi energi yang lebih bersih. Inisiatif ini sekaligus mendorong pengurangan emisi karbon di sektor energi nasional.
+                </p>
+                <p>
+                  Hingga saat ini, progres konstruksi dan pengujian sistem sudah mencapai lebih dari 75%. Pertamina menegaskan bahwa proyek ini bukan hanya investasi bisnis, melainkan wujud nyata kontribusi perusahaanterhadap agenda global dalam mengurangi dampak perubahan iklim.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- KONTAK -->
+       <section id="kontak" class="kontak">
+        <h2>Hubungi Kami</h2>
+        <form>
+          <input type="text" placeholder="Nama Anda" id="nama" required>
+          <input type="email" placeholder="Email Anda" id="email" required>
+          <textarea placeholder="Pesan Anda" rows="4" required></textarea>
+          <button type="submit">Kirim</button>
+        </form>
+       </section>
+       <!-- FOOTER -->
+        <footer>
+          <p>&copy; 2025 PT Pertamina (Persero). Semua Hak Dilindungi.</p>
+        </footer>
+  
+</body>
+</html>
